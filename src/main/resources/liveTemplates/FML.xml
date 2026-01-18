@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templateSet group="FML">
+    <!-- Model template -->
+    <template name="model" value="model $NAME$ {&#10;    $END$&#10;}"
+              description="Create a new model"
+              toReformat="true"
+              toShortenFQNames="true">
+        <variable name="NAME" expression="" defaultValue="&quot;MyModel&quot;" alwaysStopAt="true" />
+        <context>
+            <option name="FML" value="true" />
+        </context>
+    </template>
+
+    <!-- Concept template -->
+    <template name="concept" value="concept $NAME$ {&#10;    $END$&#10;}"
+              description="Create a new concept"
+              toReformat="true"
+              toShortenFQNames="true">
+        <variable name="NAME" expression="" defaultValue="&quot;MyConcept&quot;" alwaysStopAt="true" />
+        <context>
+            <option name="FML" value="true" />
+        </context>
+    </template>
+
+    <!-- Public concept template -->
+    <template name="pconcept" value="public concept $NAME$ {&#10;    $END$&#10;}"
+              description="Create a public concept"
+              toReformat="true"
+              toShortenFQNames="true">
+        <variable name="NAME" expression="" defaultValue="&quot;MyConcept&quot;" alwaysStopAt="true" />
+        <context>
+            <option name="FML" value="true" />
+        </context>
+    </template>
+
+    <!-- Abstract concept template -->
+    <template name="aconcept" value="public abstract concept $NAME$ {&#10;    $END$&#10;}"
+              description="Create an abstract concept"
+              toReformat="true"
+              toShortenFQNames="true">
+        <variable name="NAME" expression="" defaultValue="&quot;MyConcept&quot;" alwaysStopAt="true" />
+        <context>
+            <option name="FML" value="true" />
+        </context>
+    </template>
+
+    <!-- Property template -->
+    <template name="prop" value="$VISIBILITY$ $TYPE$ $NAME$;"
+              description="Create a property"
+              toReformat="true"
+              toShortenFQNames="true">
+        <variable name="VISIBILITY" expression="" defaultValue="&quot;private&quot;" alwaysStopAt="true" />
+        <variable name="TYPE" expression="" defaultValue="&quot;String&quot;" alwaysStopAt="true" />
+        <variable name="NAME" expression="" defaultValue="&quot;myProperty&quot;" alwaysStopAt="true" />
+        <context>
+            <option name="FML" value="true" />
+        </context>
+    </template>
+
+    <!-- Method template -->
+    <template name="method" value="public $RETURN_TYPE$ $NAME$($PARAMS$) {&#10;    $END$&#10;}"
+              description="Create a method"
+              toReformat="true"
+              toShortenFQNames="true">
+        <variable name="RETURN_TYPE" expression="" defaultValue="&quot;void&quot;" alwaysStopAt="true" />
+        <variable name="NAME" expression="" defaultValue="&quot;myMethod&quot;" alwaysStopAt="true" />
+        <variable name="PARAMS" expression="" defaultValue="" alwaysStopAt="true" />
+        <context>
+            <option name="FML" value="true" />
+        </context>
+    </template>
+
+    <!-- Create action template -->
+    <template name="create" value="public create::$NAME$($PARAMS$) {&#10;    $END$&#10;}"
+              description="Create a constructor action"
+              toReformat="true"
+              toShortenFQNames="true">
+        <variable name="NAME" expression="" defaultValue="&quot;initialize&quot;" alwaysStopAt="true" />
+        <variable name="PARAMS" expression="" defaultValue="" alwaysStopAt="true" />
+        <context>
+            <option name="FML" value="true" />
+        </context>
+    </template>
+
+    <!-- Enum template -->
+    <template name="enum" value="enum $NAME$ {&#10;    $VALUE1$,&#10;    $VALUE2$&#10;}"
+              description="Create an enumeration"
+              toReformat="true"
+              toShortenFQNames="true">
+        <variable name="NAME" expression="" defaultValue="&quot;MyEnum&quot;" alwaysStopAt="true" />
+        <variable name="VALUE1" expression="" defaultValue="&quot;VALUE1&quot;" alwaysStopAt="true" />
+        <variable name="VALUE2" expression="" defaultValue="&quot;VALUE2&quot;" alwaysStopAt="true" />
+        <context>
+            <option name="FML" value="true" />
+        </context>
+    </template>
+
+    <!-- For loop template -->
+    <template name="for" value="for ($TYPE$ $VAR$ : $COLLECTION$) {&#10;    $END$&#10;}"
+              description="Create a for loop"
+              toReformat="true"
+              toShortenFQNames="true">
+        <variable name="TYPE" expression="" defaultValue="&quot;Object&quot;" alwaysStopAt="true" />
+        <variable name="VAR" expression="" defaultValue="&quot;item&quot;" alwaysStopAt="true" />
+        <variable name="COLLECTION" expression="" defaultValue="&quot;collection&quot;" alwaysStopAt="true" />
+        <context>
+            <option name="FML" value="true" />
+        </context>
+    </template>
+
+    <!-- If statement template -->
+    <template name="if" value="if ($CONDITION$) {&#10;    $END$&#10;}"
+              description="Create an if statement"
+              toReformat="true"
+              toShortenFQNames="true">
+        <variable name="CONDITION" expression="" defaultValue="&quot;true&quot;" alwaysStopAt="true" />
+        <context>
+            <option name="FML" value="true" />
+        </context>
+    </template>
+</templateSet>

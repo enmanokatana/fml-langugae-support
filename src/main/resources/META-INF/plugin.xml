@@ -1,0 +1,105 @@
+<idea-plugin>
+    <id>org.example.fml-language-support</id>
+    <name>FML Language Support</name>
+    <vendor>Hayaoui Mouad</vendor>
+
+    <description><![CDATA[
+    <h1>FML (Federation Modeling Language) Support</h1>
+
+    <p>Complete IDE support for Federation Modeling Language (.fml files) with syntax highlighting,
+    code completion, and intelligent editing features.</p>
+
+    <h2>Features</h2>
+    <ul>
+        <li><b>Syntax Highlighting</b> - Color-coded keywords, strings, comments, and identifiers</li>
+        <li><b>Code Completion</b> - Auto-complete for FML keywords and constructs</li>
+        <li><b>Live Templates</b> - Quick code snippets (type 'model' + Tab, 'concept' + Tab, etc.)</li>
+        <li><b>Structure View</b> - Navigate models, concepts, enums, and events</li>
+        <li><b>Code Folding</b> - Collapse/expand code blocks</li>
+        <li><b>Brace Matching</b> - Highlight matching brackets</li>
+        <li><b>Smart Comment Toggle</b> - Ctrl+/ for quick commenting</li>
+    </ul>
+
+    <h2>Usage</h2>
+    <p>Create or open any .fml file and start coding! The plugin automatically recognizes
+    FML syntax and provides intelligent assistance.</p>
+
+    <h2>Quick Start</h2>
+    <ol>
+        <li>Create a new file with .fml extension</li>
+        <li>Type 'model' and press Tab to expand template</li>
+        <li>Press Alt+7 to open Structure View</li>
+        <li>Enjoy smart editing features!</li>
+    </ol>
+    ]]></description>
+
+    <change-notes><![CDATA[
+    <h3>Version 1.0.0</h3>
+    <ul>
+        <li>Initial release</li>
+        <li>Syntax highlighting for FML language</li>
+        <li>Code completion with 50+ keywords</li>
+        <li>Live templates for common constructs</li>
+        <li>Structure view with hierarchical navigation</li>
+        <li>Code folding and brace matching</li>
+    </ul>
+    ]]></change-notes>
+    <idea-version since-build="232" until-build="241.*"/>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType
+                name="FML File"
+                implementationClass="org.example.fmllanguagesupport.fml.FMLFileType"
+                fieldName="INSTANCE"
+                language="FML"
+                extensions="fml"/>
+        <!-- Parser Definition -->
+        <lang.parserDefinition
+                language="FML"
+                implementationClass="org.example.fmllanguagesupport.fml.FMLParserDefinition"/>
+
+        <!-- Syntax Highlighter -->
+        <lang.syntaxHighlighterFactory
+                language="FML"
+                implementationClass="org.example.fmllanguagesupport.fml.FMLSyntaxHighlighterFactory"/>
+
+        <!-- Brace Matcher -->
+        <lang.braceMatcher
+                language="FML"
+                implementationClass="org.example.fmllanguagesupport.fml.FMLBraceMatcher"/>
+
+        <!-- Commenter -->
+        <lang.commenter
+                language="FML"
+                implementationClass="org.example.fmllanguagesupport.fml.FMLCommenter"/>
+
+        <!-- Code Folding -->
+        <lang.foldingBuilder
+                language="FML"
+                implementationClass="org.example.fmllanguagesupport.fml.FMLFoldingBuilder"/>
+
+        <!-- Auto-popup handler -->
+        <typedHandler
+                implementation="org.example.fmllanguagesupport.fml.FMLTypedHandler"/>
+
+        <!-- Code Completion -->
+        <completion.contributor
+        language="FML"
+        implementationClass="org.example.fmllanguagesupport.fml.FMLCompletionContributor"/>
+
+
+        <!-- Structure View -->
+        <lang.psiStructureViewFactory
+                language="FML"
+                implementationClass="org.example.fmllanguagesupport.fml.FMLStructureViewFactory"/>
+
+        <!-- Live Templates -->
+        <defaultLiveTemplates file="/liveTemplates/FML.xml"/>
+        <liveTemplateContext
+                contextId="FML"
+                implementation="org.example.fmllanguagesupport.fml.FMLTemplateContextType"/>
+
+    </extensions>
+</idea-plugin>
