@@ -71,11 +71,10 @@
     </template>
 
     <!-- Create action template -->
-    <template name="create" value="public create::$NAME$($PARAMS$) {&#10;    $END$&#10;}"
+    <template name="create" value="public create($PARAMS$) {&#10;    $END$&#10;}"
               description="Create a constructor action"
               toReformat="true"
               toShortenFQNames="true">
-        <variable name="NAME" expression="" defaultValue="&quot;initialize&quot;" alwaysStopAt="true" />
         <variable name="PARAMS" expression="" defaultValue="" alwaysStopAt="true" />
         <context>
             <option name="FML" value="true" />

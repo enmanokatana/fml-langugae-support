@@ -1,0 +1,315 @@
+{
+  parserClass="org.example.fmllanguagesupport.fml.parser.FMLParser"
+
+  extends="com.intellij.extapi.psi.ASTWrapperPsiElement"
+
+  psiClassPrefix="FML"
+  psiImplClassSuffix="Impl"
+  psiPackage="org.example.fmllanguagesupport.fml.psi"
+  psiImplPackage="org.example.fmllanguagesupport.fml.psi.impl"
+
+  elementTypeHolderClass="org.example.fmllanguagesupport.fml.psi.FMLTypes"
+  elementTypeClass="org.example.fmllanguagesupport.fml.psi.FMLElementType"
+  tokenTypeClass="org.example.fmllanguagesupport.fml.psi.FMLTokenType"
+}
+
+// Your full grammar here...
+
+// Rest of grammar stays the same...
+// ============================================================================
+// ROOT RULE
+// ============================================================================
+fmlFile ::=
+    namespaceDeclaration*
+    useDeclaration*
+    importDeclaration*
+    typedefDeclaration*
+    modelDeclaration
+
+// ============================================================================
+// NAMESPACE
+// ============================================================================
+namespaceDeclaration ::= 'namespace' STRING 'as' IDENTIFIER ';'
+
+// ============================================================================
+// USE
+// ============================================================================
+useDeclaration ::= 'use' UPPER_IDENTIFIER 'as' CONSTANT_IDENTIFIER ';'
+
+// ============================================================================
+// IMPORT
+// ============================================================================
+importDeclaration ::=
+    'import' qualifiedName ';'
+  | 'import' qualifiedName 'as' IDENTIFIER ';'
+
+// ============================================================================
+// TYPEDEF
+// ============================================================================
+typedefDeclaration ::= 'typedef' type 'as' UPPER_IDENTIFIER ';'
+
+// ============================================================================
+// MODEL
+// ============================================================================
+modelDeclaration ::=
+    annotation*
+    visibility?
+    abstract?
+    'model'
+    UPPER_IDENTIFIER
+    superClause?
+    insideClause?
+    LBRACE
+        innerModelDeclaration*
+    RBRACE
+
+superClause ::= 'extends' qualifiedName (',' qualifiedName)*
+
+insideClause ::= 'inside' qualifiedName
+
+// ============================================================================
+// INNER DECLARATIONS
+// ============================================================================
+innerModelDeclaration ::=
+    conceptDeclaration
+  | enumDeclaration
+  | eventDeclaration
+  | propertyDeclaration
+  | methodDeclaration
+  | constructorDeclaration
+  | destructorDeclaration
+
+// ============================================================================
+// CONCEPT
+// ============================================================================
+conceptDeclaration ::=
+    annotation*
+    visibility?
+    abstract?
+    'concept'
+    UPPER_IDENTIFIER
+    superClause?
+    insideClause?
+    LBRACE
+        innerConceptDeclaration*
+    RBRACE
+
+innerConceptDeclaration ::=
+    conceptDeclaration
+  | enumDeclaration
+  | eventDeclaration
+  | propertyDeclaration
+  | methodDeclaration
+  | constructorDeclaration
+  | destructorDeclaration
+
+// ============================================================================
+// ENUM
+// ============================================================================
+enumDeclaration ::=
+    annotation*
+    visibility?
+    'enum'
+    UPPER_IDENTIFIER
+    LBRACE
+        enumValueList?
+    RBRACE
+
+enumValueList ::= CONSTANT_IDENTIFIER (',' CONSTANT_IDENTIFIER)*
+
+// ============================================================================
+// EVENT
+// ============================================================================
+eventDeclaration ::=
+    annotation*
+    visibility?
+    abstract?
+    'event'
+    UPPER_IDENTIFIER
+    superClause?
+    insideClause?
+    LBRACE
+        innerConceptDeclaration*
+    RBRACE
+
+// ============================================================================
+// PROPERTY
+// ============================================================================
+propertyDeclaration ::=
+    annotation*
+    visibility?
+    abstract?
+    type
+    IDENTIFIER
+    propertyInitializer?
+    ';'
+
+propertyInitializer ::=
+    '=' expression
+  | 'values' expression
+
+// ============================================================================
+// METHOD
+// ============================================================================
+methodDeclaration ::=
+    annotation*
+    visibility?
+    abstract?
+    returnType?
+    IDENTIFIER
+    LPAREN parameterList? RPAREN
+    methodBody
+
+parameterList ::= parameter (',' parameter)*
+
+parameter ::= type IDENTIFIER
+
+methodBody ::= ';' | block
+
+returnType ::= type | 'void'
+
+// ============================================================================
+// CONSTRUCTOR
+// ============================================================================
+constructorDeclaration ::=
+    annotation*
+    visibility?
+    'create'
+    ('::' IDENTIFIER)?
+    LPAREN parameterList? RPAREN
+    block
+
+// ============================================================================
+// DESTRUCTOR
+// ============================================================================
+destructorDeclaration ::=
+    annotation*
+    visibility?
+    'delete'
+    ('::' IDENTIFIER)?
+    LPAREN parameterList? RPAREN
+    block
+
+// ============================================================================
+// ANNOTATIONS
+// ============================================================================
+annotation ::= '@' annotationName annotationArguments?
+
+annotationName ::= qualifiedName | CONSTANT_IDENTIFIER
+
+annotationArguments ::=
+    LPAREN expression RPAREN
+  | LPAREN annotationKeyValuePairs RPAREN
+
+annotationKeyValuePairs ::= annotationKeyValuePair (',' annotationKeyValuePair)*
+
+annotationKeyValuePair ::= IDENTIFIER '=' expression
+
+// ============================================================================
+// TYPES
+// ============================================================================
+type ::= primitiveType | referenceType
+
+primitiveType ::=
+    'boolean' | 'char' | 'byte' | 'short' | 'int' | 'long' | 'float' | 'double'
+
+referenceType ::= qualifiedName
+
+qualifiedName ::= UPPER_IDENTIFIER ('.' UPPER_IDENTIFIER)*
+
+// ============================================================================
+// VISIBILITY
+// ============================================================================
+visibility ::= 'public' | 'private' | 'protected'
+
+abstract ::= 'abstract'
+
+// ============================================================================
+// STATEMENTS
+// ============================================================================
+block ::= LBRACE statement* RBRACE
+
+statement ::=
+    block
+  | ifStatement
+  | whileStatement
+  | forStatement
+  | returnStatement
+  | expressionStatement
+  | variableDeclaration
+  | logStatement
+
+ifStatement ::= 'if' LPAREN expression RPAREN statement ('else' statement)?
+
+whileStatement ::= 'while' LPAREN expression RPAREN statement
+
+forStatement ::= 'for' LPAREN type IDENTIFIER ':' expression RPAREN statement
+
+returnStatement ::= 'return' expression? ';'
+
+expressionStatement ::= expression ';'
+
+variableDeclaration ::= type IDENTIFIER ('=' expression)? ';'
+
+logStatement ::= 'log' expression ';'
+
+// ============================================================================
+// EXPRESSIONS
+// ============================================================================
+expression ::= assignmentExpression
+
+assignmentExpression ::=
+    conditionalExpression (assignmentOperator conditionalExpression)?
+
+assignmentOperator ::= '=' | '+=' | '-=' | '*=' | '/='
+
+conditionalExpression ::=
+    logicalOrExpression ('?' expression ':' conditionalExpression)?
+
+logicalOrExpression ::=
+    logicalAndExpression ('||' logicalAndExpression)*
+
+logicalAndExpression ::=
+    equalityExpression ('&&' equalityExpression)*
+
+equalityExpression ::=
+    relationalExpression (('==' | '!=') relationalExpression)*
+
+relationalExpression ::=
+    additiveExpression (('<' | '>' | '<=' | '>=') additiveExpression)*
+
+additiveExpression ::=
+    multiplicativeExpression (('+' | '-') multiplicativeExpression)*
+
+multiplicativeExpression ::=
+    unaryExpression (('*' | '/' | '%') unaryExpression)*
+
+unaryExpression ::=
+    ('+' | '-' | '!')? postfixExpression
+
+postfixExpression ::=
+    primaryExpression postfixOp*
+
+postfixOp ::=
+    '.' IDENTIFIER
+  | LPAREN argumentList? RPAREN
+  | LBRACKET expression RBRACKET
+
+primaryExpression ::=
+    literal
+  | IDENTIFIER
+  | UPPER_IDENTIFIER
+  | 'this'
+  | 'super'
+  | 'new' qualifiedName LPAREN argumentList? RPAREN
+  | LPAREN expression RPAREN
+
+argumentList ::= expression (',' expression)*
+
+literal ::=
+    NUMBER
+  | STRING
+  | CHAR
+  | 'true'
+  | 'false'
+  | 'null'

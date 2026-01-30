@@ -1,5 +1,5 @@
 <idea-plugin>
-    <id>org.example.fml-language-support</id>
+    <id>fml-language-support</id>
     <name>FML Language Support</name>
     <vendor>Hayaoui Mouad</vendor>
 

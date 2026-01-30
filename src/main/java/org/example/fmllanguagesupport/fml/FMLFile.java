@@ -1,6 +1,5 @@
 package org.example.fmllanguagesupport.fml;
 
-
 import com.intellij.extapi.psi.PsiFileBase;
 import com.intellij.openapi.fileTypes.FileType;
 import com.intellij.psi.FileViewProvider;

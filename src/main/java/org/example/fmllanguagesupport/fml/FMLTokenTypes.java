@@ -2,6 +2,7 @@ package org.example.fmllanguagesupport.fml;
 
 import com.intellij.psi.TokenType;
 import com.intellij.psi.tree.IElementType;
+import org.example.fmllanguagesupport.fml.psi.FMLTokenType;
 
 public interface FMLTokenTypes {
     IElementType BAD_CHARACTER = TokenType.BAD_CHARACTER;

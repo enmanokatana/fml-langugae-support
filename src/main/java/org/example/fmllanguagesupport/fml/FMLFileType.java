@@ -22,7 +22,7 @@ public class FMLFileType extends LanguageFileType {
     @NotNull
     @Override
     public String getDescription() {
-        return "Flexo Modeling Language file";
+        return "Federation modeling language file";
     }
 
     @NotNull
